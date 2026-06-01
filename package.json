@@ -1,0 +1,66 @@
+{
+  "name": "zotero-pdf-translate-cnword",
+  "version": "2.0.0",
+  "description": "Major CN Word research workspace for Zotero with reports, local RAG, privacy audit, and multi-format exports.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "config": {
+    "addonName": "Translate for Zotero CN Word",
+    "addonID": "zoteropdftranslate-cnword@local",
+    "addonRef": "zoteropdftranslatecnword",
+    "prefsPrefix": "extensions.zotero.ZoteroPDFTranslateCNWord",
+    "addonInstance": "PDFTranslateCNWord"
+  },
+  "main": "src/index.ts",
+  "scripts": {
+    "start": "zotero-plugin serve",
+    "build": "npm run build:zotero",
+    "build:zotero": "tsc --noEmit && zotero-plugin build",
+    "build:core": "npm --workspace @cnpaper/core run build",
+    "build:bridge": "npm --workspace @cnpaper/zotero-bridge run build",
+    "build:desktop": "npm --workspace @cnpaper/desktop run build",
+    "build:all": "npm run build:bridge && npm run build:desktop && npm run build:zotero",
+    "dist:desktop": "npm --workspace @cnpaper/desktop run dist",
+    "cnpaper": "npm --workspace @cnpaper/core run cli --",
+    "release": "zotero-plugin release",
+    "lint": "prettier --write . && eslint . --fix",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "update-deps": "npm update --save"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/local/zotero-pdf-translate-cnword.git"
+  },
+  "author": "Translate for Zotero CN Word contributors; original by windingwind",
+  "license": "AGPL-3.0-or-later",
+  "bugs": {
+    "url": "https://example.com/zotero-pdf-translate-cnword/issues"
+  },
+  "homepage": "https://example.com/zotero-pdf-translate-cnword",
+  "dependencies": {
+    "docx": "^9.6.1",
+    "fflate": "^0.8.3",
+    "franc": "^6.2.0",
+    "iso639-js": "^1.1.3",
+    "jsencrypt": "^3.5.0",
+    "katex": "^0.16.25",
+    "zotero-plugin-toolkit": "^5.1.0-beta.8"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@types/node": "^22.16.5",
+    "chokidar-cli": "^3.0.0",
+    "concurrently": "^9.2.0",
+    "cross-env": "^10.1.0",
+    "eslint": "^9.39.1",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.2.7",
+    "prettier": "^3.7.4",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.48.1",
+    "zotero-plugin-scaffold": "^0.8.2",
+    "zotero-types": "^4.1.0-beta.3"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "@cnpaper/zotero-bridge",
+  "version": "2.0.0",
+  "description": "Lightweight bridge helpers for launching CN Paper Translator from Zotero.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "^22.16.5",
+    "typescript": "^5.9.3"
+  },
+  "license": "AGPL-3.0-or-later"
+}

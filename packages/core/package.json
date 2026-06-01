@@ -1,0 +1,25 @@
+{
+  "name": "@cnpaper/core",
+  "version": "2.0.0",
+  "description": "Core PDF research pipeline with Chinese Word, reports, local RAG, audit, and multi-format exports.",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "cnpaper": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "cli": "node dist/cli.js"
+  },
+  "dependencies": {
+    "docx": "^9.6.1",
+    "fflate": "^0.8.3",
+    "undici": "^7.16.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.16.5",
+    "typescript": "^5.9.3"
+  },
+  "license": "AGPL-3.0-or-later"
+}

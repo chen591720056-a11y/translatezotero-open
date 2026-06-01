@@ -1,0 +1,33 @@
+build
+logs
+node_modules
+pnpm-lock.yaml
+yarn.lock
+tsconfig.tsbuildinfo
+zotero-cmd.json
+.DS_Store
+.env
+.scaffold
+apps/desktop/dist
+apps/desktop/release
+apps/desktop/release-out*
+
+# Private local configuration and credentials
+*.env
+*.local
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Private research/output artifacts
+中文文献/
+*.docx
+*.docx.qa.json
+*.pdf
+*.xlsx
+*.xls
+*.pptx
+
+# Generated package outputs
+packages/*/dist

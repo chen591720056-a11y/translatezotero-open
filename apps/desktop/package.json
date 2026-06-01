@@ -1,0 +1,63 @@
+{
+  "name": "@cnpaper/desktop",
+  "version": "2.0.0",
+  "description": "中文文献翻译器 Windows 桌面端。",
+  "author": "CN Paper Translator contributors",
+  "type": "module",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "prebuild": "npm --workspace @cnpaper/core run build",
+    "build": "npm run build:main && npm run build:renderer",
+    "build:main": "node -e \"require('node:fs').rmSync('dist/main',{recursive:true,force:true})\" && tsc -p tsconfig.main.json",
+    "build:renderer": "vite build",
+    "dev": "npm run build:main && concurrently -k \"vite --host 127.0.0.1\" \"tsc -p tsconfig.main.json --watch\" \"wait-on dist/main/main.js dist/main/preload.cjs http://127.0.0.1:5173 && electron .\"",
+    "start": "electron .",
+    "dist": "node scripts/dist.mjs"
+  },
+  "dependencies": {
+    "@cnpaper/core": "file:../../packages/core",
+    "@vitejs/plugin-react": "^5.1.1",
+    "electron-store": "^10.1.0",
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1",
+    "vite": "^7.2.7"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "concurrently": "^9.2.0",
+    "electron": "39.8.10",
+    "electron-builder": "^26.0.12",
+    "typescript": "^5.9.3",
+    "wait-on": "^9.0.3"
+  },
+  "build": {
+    "appId": "local.cnpaper.translator",
+    "productName": "中文文献翻译器",
+    "directories": {
+      "output": "release-out"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "icon": "assets/icon.ico",
+      "signAndEditExecutable": false,
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "artifactName": "CN-Paper-Translator-Setup-${version}-${arch}.${ext}",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "portable": {
+      "artifactName": "CN-Paper-Translator-Portable-${version}-${arch}.${ext}"
+    }
+  },
+  "license": "AGPL-3.0-or-later"
+}
