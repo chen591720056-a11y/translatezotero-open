@@ -18,18 +18,18 @@
     "@cnpaper/core": "file:../../packages/core",
     "@vitejs/plugin-react": "^5.1.1",
     "electron-store": "^10.1.0",
-    "react": "^19.2.1",
-    "react-dom": "^19.2.1",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
     "vite": "^7.2.7"
   },
   "devDependencies": {
-    "@types/react": "^19.2.7",
-    "@types/react-dom": "^19.2.3",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
     "concurrently": "^9.2.0",
     "electron": "39.8.10",
-    "electron-builder": "^26.0.12",
+    "electron-builder": "^26.15.3",
     "typescript": "^5.9.3",
-    "wait-on": "^9.0.3"
+    "wait-on": "^9.1.0"
   },
   "build": {
     "appId": "local.cnpaper.translator",
